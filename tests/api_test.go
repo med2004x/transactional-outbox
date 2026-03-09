@@ -122,6 +122,35 @@ func TestFailedDispatchEventuallyMovesEventToDead(t *testing.T) {
 	}
 }
 
+func TestListEndpointsReturnEmptyArraysWhenNoRecordsExist(t *testing.T) {
+	server, cleanup := newTestServer(t)
+	defer cleanup()
+
+	outboxResponse := getWithAPIKey(t, server.URL+"/outbox/events?status=pending&limit=10")
+	var outboxBody struct {
+		Events []any `json:"events"`
+	}
+	decodeJSON(t, outboxResponse, &outboxBody)
+	if outboxBody.Events == nil {
+		t.Fatal("expected empty outbox events array, got null")
+	}
+	if len(outboxBody.Events) != 0 {
+		t.Fatalf("expected zero outbox events, got %d", len(outboxBody.Events))
+	}
+
+	deliveriesResponse := getWithAPIKey(t, server.URL+"/deliveries?limit=10")
+	var deliveriesBody struct {
+		Deliveries []any `json:"deliveries"`
+	}
+	decodeJSON(t, deliveriesResponse, &deliveriesBody)
+	if deliveriesBody.Deliveries == nil {
+		t.Fatal("expected empty deliveries array, got null")
+	}
+	if len(deliveriesBody.Deliveries) != 0 {
+		t.Fatalf("expected zero delivery records, got %d", len(deliveriesBody.Deliveries))
+	}
+}
+
 func newTestServer(t *testing.T) (*httptest.Server, func()) {
 	t.Helper()
 

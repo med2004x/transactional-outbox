@@ -98,6 +98,9 @@ func (h *Handler) handleListOutbox(writer http.ResponseWriter, request *http.Req
 		writeError(writer, http.StatusInternalServerError, err.Error())
 		return
 	}
+	if events == nil {
+		events = make([]app.OutboxEvent, 0)
+	}
 
 	writeJSON(writer, http.StatusOK, map[string]any{"events": events})
 }
@@ -123,6 +126,9 @@ func (h *Handler) handleDeliveries(writer http.ResponseWriter, request *http.Req
 	if err != nil {
 		writeError(writer, http.StatusInternalServerError, err.Error())
 		return
+	}
+	if records == nil {
+		records = make([]app.DeliveryRecord, 0)
 	}
 
 	writeJSON(writer, http.StatusOK, map[string]any{"deliveries": records})

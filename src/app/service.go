@@ -105,7 +105,7 @@ func (s *Service) DispatchBatch(ctx context.Context, maxItems int) (DispatchSumm
 	}
 
 	summary := DispatchSummary{}
-	for range maxItems {
+	for index := 0; index < maxItems; index++ {
 		event, err := s.repository.ClaimDueEvent(ctx, time.Now().UTC())
 		if err != nil {
 			if err == ErrNotFound {

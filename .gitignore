@@ -1,2 +1,7 @@
 dist/
 transactional-outbox-bin
+dist/
+data/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
