@@ -1,0 +1,10 @@
+graph TD
+    Client --> APIServer
+    APIServer --> AuthMiddleware
+    AuthMiddleware --> OrderService
+    OrderService --> SQLite
+    SQLite --> OrdersTable
+    SQLite --> OutboxTable
+    Dispatcher --> OutboxTable
+    Dispatcher --> DeliveryRelay
+    DeliveryRelay --> DeliveryLog

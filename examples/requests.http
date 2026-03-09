@@ -1,0 +1,36 @@
+### Health
+GET http://localhost:8093/healthz
+
+### Create order
+POST http://localhost:8093/orders
+Content-Type: application/json
+X-API-Key: local-outbox-key
+
+{
+  "tenant_id": "tenant-acme",
+  "customer_id": "cust-42",
+  "amount_cents": 12500,
+  "currency": "USD",
+  "simulate_dispatch_failures": 1
+}
+
+### Get order
+GET http://localhost:8093/orders/{{order_id}}
+X-API-Key: local-outbox-key
+
+### List outbox rows
+GET http://localhost:8093/outbox/events?status=pending&limit=10
+X-API-Key: local-outbox-key
+
+### Trigger dispatch
+POST http://localhost:8093/outbox/dispatch
+Content-Type: application/json
+X-API-Key: local-outbox-key
+
+{
+  "max_items": 4
+}
+
+### Delivery ledger
+GET http://localhost:8093/deliveries
+X-API-Key: local-outbox-key

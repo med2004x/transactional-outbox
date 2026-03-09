@@ -1,0 +1,9 @@
+sequenceDiagram
+    Client->>APIServer: POST /orders
+    APIServer->>AuthMiddleware: Validate X-API-Key
+    AuthMiddleware->>OrderService: Create order command
+    OrderService->>SQLite: Insert order + outbox in one transaction
+    SQLite-->>OrderService: Commit
+    Dispatcher->>SQLite: Read due outbox row
+    Dispatcher->>DeliveryRelay: Publish payload
+    DeliveryRelay->>SQLite: Record delivery log and mark published

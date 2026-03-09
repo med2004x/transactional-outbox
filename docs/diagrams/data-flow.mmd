@@ -1,0 +1,11 @@
+flowchart LR
+    CreateOrderRequest --> Validate
+    Validate --> SQLTransaction
+    SQLTransaction --> OrdersTable
+    SQLTransaction --> OutboxTable
+    OutboxTable --> DispatcherPoll
+    DispatcherPoll --> RelayAttempt
+    RelayAttempt --> DeliveryLog
+    RelayAttempt --> PublishedState
+    RelayAttempt --> RetrySchedule
+    RetrySchedule --> DeadLetterState
